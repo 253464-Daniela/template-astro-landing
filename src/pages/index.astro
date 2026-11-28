@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlockRenderer, { type CmsBlock } from '../components/BlockRenderer.astro';
+import content from '../data/content.json';
+
+const blocks = (content.blocks || []) as CmsBlock[];
+---
+
+<BaseLayout
+  title={content.title}
+  seoTitle={content.seoTitle}
+  seoDesc={content.seoDesc}
+  canonicalUrl={content.canonicalUrl}
+>
+  <header class="hero">
+    <h1>{content.title}</h1>
+    {content.excerpt && <p>{content.excerpt}</p>}
+  </header>
+  <main>
+    <BlockRenderer blocks={blocks} />
+  </main>
+</BaseLayout>

@@ -1,0 +1,144 @@
+---
+export interface ImageSlot {
+  id?: string;
+  url: string;
+  alt?: string;
+  caption?: string;
+  width?: number | string;
+  anchor?: string;
+}
+
+export interface CmsBlock {
+  id: string;
+  type:
+    | 'paragraph'
+    | 'h2'
+    | 'h3'
+    | 'code'
+    | 'callout'
+    | 'list'
+    | 'quote'
+    | 'image'
+    | 'divider';
+  text?: string;
+  ordered?: boolean;
+  items?: string[];
+  language?: string;
+  filename?: string;
+  code?: string;
+  caption?: string;
+  variant?: 'info' | 'tip' | 'warning' | 'danger';
+  title?: string;
+  cite?: string;
+  images?: ImageSlot[];
+  url?: string;
+  alt?: string;
+}
+
+export interface Props {
+  blocks: CmsBlock[];
+}
+
+const { blocks } = Astro.props;
+
+function safeUrl(raw?: string): string {
+  if (!raw) return '';
+  const trimmed = raw.trim();
+  if (/^(https?:|\/|\.\/|\.\.\/|#)/i.test(trimmed)) return trimmed;
+  return '';
+}
+
+function parseListItems(block: CmsBlock): string[] {
+  if (Array.isArray(block.items) && block.items.length > 0) {
+    return block.items;
+  }
+  return (block.text || '')
+    .split('\n')
+    .map((line) => line.replace(/^\s*(?:[-*]|\d+[.)])\s*/, '').trim())
+    .filter(Boolean);
+}
+---
+
+<div class="cms-blocks">
+  {
+    blocks.map((block) => {
+      if (block.type === 'paragraph') {
+        return <p>{block.text || ''}</p>;
+      }
+      if (block.type === 'h2') {
+        return <h2>{block.text || ''}</h2>;
+      }
+      if (block.type === 'h3') {
+        return <h3>{block.text || ''}</h3>;
+      }
+      if (block.type === 'code') {
+        return (
+          <div class="code-block">
+            {block.filename && <div class="code-filename">{block.filename}</div>}
+            <pre>
+              <code class={`language-${block.language || 'plaintext'}`}>
+                {block.code || ''}
+              </code>
+            </pre>
+            {block.caption && <p class="code-caption">{block.caption}</p>}
+          </div>
+        );
+      }
+      if (block.type === 'callout') {
+        const variant = block.variant || 'info';
+        return (
+          <aside class={`callout callout-${variant}`}>
+            {block.title && <div class="callout-title">{block.title}</div>}
+            <p>{block.text || ''}</p>
+          </aside>
+        );
+      }
+      if (block.type === 'list') {
+        const items = parseListItems(block);
+        return block.ordered ? (
+          <ol>
+            {items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ol>
+        ) : (
+          <ul>
+            {items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        );
+      }
+      if (block.type === 'quote') {
+        return (
+          <blockquote>
+            <p>{block.text || ''}</p>
+            {block.cite && <footer>— {block.cite}</footer>}
+          </blockquote>
+        );
+      }
+      if (block.type === 'image') {
+        const slots =
+          Array.isArray(block.images) && block.images.length > 0
+            ? block.images
+            : block.url
+              ? [{ url: block.url, alt: block.alt || '', caption: block.caption || '' }]
+              : [];
+        return slots.map((img) => {
+          const url = safeUrl(img.url);
+          if (!url) return null;
+          return (
+            <figure>
+              <img src={url} alt={img.alt || ''} />
+              {img.caption && <figcaption>{img.caption}</figcaption>}
+            </figure>
+          );
+        });
+      }
+      if (block.type === 'divider') {
+        return <hr />;
+      }
+      return null;
+    })
+  }
+</div>

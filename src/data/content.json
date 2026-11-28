@@ -1,0 +1,34 @@
+{
+  "title": "Fork CMS Landing",
+  "excerpt": "Sitio estático generado con Astro y gestionado desde Fork CMS.",
+  "seoTitle": "Fork CMS Landing — Sitio Estático",
+  "seoDesc": "Plantilla base de Landing Page en Astro con soporte para bloques tipados, SEO y telemetría.",
+  "canonicalUrl": "",
+  "slug": "home",
+  "author": "Equipo CMS",
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "h2",
+      "text": "Publicación estática rápida y verificable"
+    },
+    {
+      "id": "b2",
+      "type": "paragraph",
+      "text": "Esta landing consume src/data/content.json con los 9 tipos de bloques del editor."
+    },
+    {
+      "id": "b3",
+      "type": "callout",
+      "variant": "info",
+      "title": "Despliegue automático",
+      "text": "Cada cambio publicado genera un commit real y dispara GitHub Actions hacia GitHub Pages."
+    },
+    {
+      "id": "b4",
+      "type": "list",
+      "ordered": false,
+      "text": "- Metadatos SEO y Open Graph\n- Telemetría sin cookies con beacon.js\n- Compatibilidad con rutas base de GitHub Pages"
+    }
+  ]
+}

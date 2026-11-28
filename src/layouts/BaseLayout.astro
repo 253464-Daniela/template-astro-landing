@@ -1,0 +1,171 @@
+---
+export interface Props {
+  title: string;
+  seoTitle?: string;
+  seoDesc?: string;
+  canonicalUrl?: string;
+  ogImage?: string;
+}
+
+const { title, seoTitle, seoDesc, canonicalUrl, ogImage } = Astro.props;
+const resolvedTitle = seoTitle || title;
+const resolvedDesc = seoDesc || '';
+const resolvedCanonical =
+  canonicalUrl || (Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : '');
+
+const metricsUrl = (
+  import.meta.env.PUBLIC_METRICS_URL ||
+  process.env.PUBLIC_METRICS_URL ||
+  ''
+).replace(/\/+$/, '');
+const siteSlug =
+  import.meta.env.PUBLIC_SITE_SLUG || process.env.PUBLIC_SITE_SLUG || '';
+const ga4Id =
+  import.meta.env.PUBLIC_GA4_ID || process.env.PUBLIC_GA4_ID || '';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{resolvedTitle}</title>
+    {resolvedDesc && <meta name="description" content={resolvedDesc} />}
+    {resolvedCanonical && <link rel="canonical" href={resolvedCanonical} />}
+    <meta property="og:title" content={resolvedTitle} />
+    {resolvedDesc && <meta property="og:description" content={resolvedDesc} />}
+    <meta property="og:type" content="website" />
+    {resolvedCanonical && <meta property="og:url" content={resolvedCanonical} />}
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    {
+      metricsUrl && siteSlug && (
+        <script
+          defer
+          src={`${metricsUrl}/v1/beacon.js`}
+          data-site={siteSlug}
+        />
+      )
+    }
+    {
+      ga4Id && (
+        <>
+          <script
+            async
+            src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}
+          />
+          <script is:inline define:vars={{ ga4Id }}>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              window.dataLayer.push(arguments);
+            }
+            gtag('js', new Date());
+            gtag('config', ga4Id);
+          </script>
+        </>
+      )
+    }
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #2563eb;
+        --border: #e2e8f0;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.7;
+      }
+      .shell {
+        max-width: 860px;
+        margin: 40px auto;
+        padding: 40px 28px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+      }
+      .hero {
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 24px;
+        margin-bottom: 28px;
+      }
+      .hero h1 {
+        margin: 0 0 8px;
+        font-size: 2.1rem;
+        line-height: 1.2;
+      }
+      .hero p {
+        margin: 0;
+        color: var(--muted);
+      }
+      pre {
+        background: #0f172a;
+        color: #f8fafc;
+        padding: 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+      }
+      blockquote {
+        border-left: 4px solid var(--accent);
+        margin: 20px 0;
+        padding: 10px 16px;
+        background: #f1f5f9;
+        color: var(--muted);
+      }
+      .callout {
+        border-left: 4px solid var(--accent);
+        background: #eff6ff;
+        padding: 14px 18px;
+        border-radius: 8px;
+        margin: 18px 0;
+      }
+      .callout-warning {
+        border-left-color: #d97706;
+        background: #fffbeb;
+      }
+      .callout-danger {
+        border-left-color: #dc2626;
+        background: #fef2f2;
+      }
+      .callout-tip {
+        border-left-color: #16a34a;
+        background: #f0fdf4;
+      }
+      .callout-title {
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+      figure {
+        margin: 20px 0;
+        text-align: center;
+      }
+      figure img {
+        max-width: 100%;
+        border-radius: 8px;
+      }
+      figcaption {
+        font-size: 0.9rem;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+      hr {
+        border: 0;
+        border-top: 1px solid var(--border);
+        margin: 28px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <slot />
+    </div>
+  </body>
+</html>
