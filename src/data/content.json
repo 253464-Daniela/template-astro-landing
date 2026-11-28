@@ -1,7 +1,7 @@
 {
-  "title": "Fork CMS Landing",
-  "excerpt": "Sitio estático generado con Astro y gestionado desde Fork CMS.",
-  "seoTitle": "Fork CMS Landing — Sitio Estático",
+  "title": "InkStack Landing",
+  "excerpt": "Sitio estático generado con Astro y gestionado desde InkStack CMS.",
+  "seoTitle": "InkStack Landing — Sitio Estático",
   "seoDesc": "Plantilla base de Landing Page en Astro con soporte para bloques tipados, SEO y telemetría.",
   "canonicalUrl": "",
   "slug": "home",
