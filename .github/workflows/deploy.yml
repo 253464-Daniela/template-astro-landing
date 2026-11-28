@@ -37,8 +37,8 @@ jobs:
 
       - name: Build Astro site
         env:
-          SITE_URL: ${{ vars.SITE_URL }}
-          BASE_PATH: ${{ vars.BASE_PATH }}
+          SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io', github.repository_owner) }}
+          BASE_PATH: ${{ vars.BASE_PATH || format('/{0}/', github.event.repository.name) }}
           PUBLIC_METRICS_URL: ${{ vars.PUBLIC_METRICS_URL }}
           PUBLIC_SITE_SLUG: ${{ vars.PUBLIC_SITE_SLUG }}
           PUBLIC_GA4_ID: ${{ vars.PUBLIC_GA4_ID }}
