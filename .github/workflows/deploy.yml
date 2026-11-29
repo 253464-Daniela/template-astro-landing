@@ -41,6 +41,7 @@ jobs:
           BASE_PATH: ${{ vars.BASE_PATH || format('/{0}/', github.event.repository.name) }}
           PUBLIC_METRICS_URL: ${{ vars.PUBLIC_METRICS_URL }}
           PUBLIC_SITE_SLUG: ${{ vars.PUBLIC_SITE_SLUG }}
+          PUBLIC_BEACON_KEY: ${{ vars.PUBLIC_BEACON_KEY }}
           PUBLIC_GA4_ID: ${{ vars.PUBLIC_GA4_ID }}
         run: npm run build
 
