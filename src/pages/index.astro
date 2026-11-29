@@ -4,6 +4,7 @@ import BlockRenderer, { type CmsBlock } from '../components/BlockRenderer.astro'
 import content from '../data/content.json';
 
 const blocks = (content.blocks || []) as CmsBlock[];
+const coverImage = (content as { coverImage?: string }).coverImage || '';
 ---
 
 <BaseLayout
@@ -11,8 +12,18 @@ const blocks = (content.blocks || []) as CmsBlock[];
   seoTitle={content.seoTitle}
   seoDesc={content.seoDesc}
   canonicalUrl={content.canonicalUrl}
+  ogImage={coverImage || undefined}
 >
   <header class="hero">
+    {
+      coverImage && (
+        <img
+          src={coverImage}
+          alt={content.title}
+          style="width: 100%; max-height: 420px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;"
+        />
+      )
+    }
     <h1>{content.title}</h1>
     {content.excerpt && <p>{content.excerpt}</p>}
   </header>
