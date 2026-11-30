@@ -112,12 +112,90 @@ const ga4Id =
         margin: 0;
         color: var(--muted);
       }
-      pre {
+      .code-block {
+        margin: 18px 0;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #0f172a;
+        border: 1px solid #334155;
+      }
+      .code-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 14px;
+        background: #1e293b;
+        border-bottom: 1px solid #334155;
+        gap: 10px;
+      }
+      .code-header-left,
+      .code-header-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .code-dots {
+        display: inline-flex;
+        gap: 5px;
+      }
+      .code-dots i {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #475569;
+        display: inline-block;
+      }
+      .code-filename {
+        font-family: var(--font-code);
+        font-size: 0.82rem;
+        color: #e2e8f0;
+      }
+      .code-lang-badge {
+        font-family: var(--font-code);
+        font-size: 0.72rem;
+        padding: 2px 7px;
+        border-radius: 5px;
+        background: #0f172a;
+        color: #94a3b8;
+        border: 1px solid #334155;
+      }
+      .code-copy-btn {
+        font-size: 0.75rem;
+        padding: 3px 9px;
+        border-radius: 5px;
+        border: 1px solid #475569;
+        background: transparent;
+        color: #e2e8f0;
+        cursor: pointer;
+      }
+      .code-copy-btn:hover {
+        background: #334155;
+      }
+      pre,
+      .code-pre {
+        margin: 0;
         background: #0f172a;
         color: #f8fafc;
-        padding: 16px;
-        border-radius: 8px;
+        padding: 14px 16px;
         overflow-x: auto;
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+      .code-line {
+        display: flex;
+        gap: 14px;
+      }
+      .code-ln {
+        color: #64748b;
+        user-select: none;
+        min-width: 18px;
+        text-align: right;
+      }
+      .code-caption {
+        margin: 0;
+        padding: 6px 14px 10px;
+        font-size: 0.82rem;
+        color: #94a3b8;
       }
       blockquote {
         border-left: 4px solid var(--accent);
@@ -173,5 +251,19 @@ const ga4Id =
     <div class="shell">
       <slot />
     </div>
+    <script is:inline>
+      document.addEventListener('click', function (ev) {
+        var btn = ev.target && ev.target.closest ? ev.target.closest('.code-copy-btn') : null;
+        if (!btn) return;
+        var code = btn.getAttribute('data-code') || '';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(function () {
+            var old = btn.textContent;
+            btn.textContent = 'Copiado';
+            setTimeout(function () { btn.textContent = old || 'Copiar'; }, 1500);
+          });
+        }
+      });
+    </script>
   </body>
 </html>

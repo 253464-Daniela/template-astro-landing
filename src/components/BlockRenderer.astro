@@ -74,14 +74,27 @@ function parseListItems(block: CmsBlock): string[] {
         return <h3>{block.text || ''}</h3>;
       }
       if (block.type === 'code') {
+        const lang = (block.language || 'plaintext').toUpperCase();
+        const codeLines = (block.code || '').split('\n');
         return (
           <div class="code-block">
-            {block.filename && <div class="code-filename">{block.filename}</div>}
-            <pre>
-              <code class={`language-${block.language || 'plaintext'}`}>
-                {block.code || ''}
-              </code>
-            </pre>
+            <div class="code-header">
+              <div class="code-header-left">
+                <span class="code-dots" aria-hidden="true">
+                  <i></i><i></i><i></i>
+                </span>
+                <span class="code-filename">{block.filename || 'snippet'}</span>
+              </div>
+              <div class="code-header-right">
+                <span class="code-lang-badge">{lang}</span>
+                <button type="button" class="code-copy-btn" data-code={block.code || ''}>
+                  Copiar
+                </button>
+              </div>
+            </div>
+            <pre class="code-pre"><code class={`language-${block.language || 'plaintext'}`}>{codeLines.map((line, idx) => (
+              <span class="code-line"><span class="code-ln">{idx + 1}</span><span>{line || ' '}</span></span>
+            ))}</code></pre>
             {block.caption && <p class="code-caption">{block.caption}</p>}
           </div>
         );
