@@ -184,7 +184,7 @@ function parseListItems(block: CmsBlock): string[] {
         const primaryUrl = safeUrl(block.ctaUrl) || '#';
         const secUrl = safeUrl(block.secondaryUrl) || '#';
         return (
-          <section class="lp-hero">
+          <section id="hero" class="lp-hero">
             <h2>{block.title || ''}</h2>
             {block.text && <p>{block.text}</p>}
             <div class="lp-hero-actions">
@@ -200,7 +200,7 @@ function parseListItems(block: CmsBlock): string[] {
       }
       if (block.type === 'features') {
         return (
-          <section class="lp-section">
+          <section id="features" class="lp-section">
             {block.title && <h2>{block.title}</h2>}
             <div class="lp-grid">
               {(block.landingItems || []).map((item) => (
@@ -216,7 +216,7 @@ function parseListItems(block: CmsBlock): string[] {
       }
       if (block.type === 'stats') {
         return (
-          <section class="lp-section">
+          <section id="estadisticas" class="lp-section">
             {block.title && <h2>{block.title}</h2>}
             <div class="lp-grid lp-stats-grid">
               {(block.landingItems || []).map((item) => (
@@ -232,7 +232,7 @@ function parseListItems(block: CmsBlock): string[] {
       if (block.type === 'cta') {
         const ctaUrl = safeUrl(block.ctaUrl) || '#';
         return (
-          <section class="lp-cta">
+          <section id="cta" class="lp-cta">
             <div>
               <strong>{block.title || ''}</strong>
               {block.text && <p>{block.text}</p>}
@@ -245,7 +245,7 @@ function parseListItems(block: CmsBlock): string[] {
       }
       if (block.type === 'faq') {
         return (
-          <section class="lp-section">
+          <section id="faq" class="lp-section">
             {block.title && <h2>{block.title}</h2>}
             <div class="lp-faq-list">
               {(block.landingItems || []).map((item) => (
