@@ -3,15 +3,39 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import BlockRenderer, { type CmsBlock } from '../components/BlockRenderer.astro';
 import content from '../data/content.json';
 
-const blocks = (content.blocks || []) as CmsBlock[];
-const coverImage = (content as { coverImage?: string }).coverImage || '';
+interface LandingContent {
+  title: string;
+  excerpt?: string;
+  seoTitle?: string;
+  seoDesc?: string;
+  canonicalUrl?: string;
+  author?: string;
+  category?: string;
+  date?: string;
+  readTime?: number;
+  tags?: string[];
+  coverImage?: string;
+  blocks?: CmsBlock[];
+}
+
+const data = content as LandingContent;
+const blocks = (data.blocks || []) as CmsBlock[];
+const coverImage = data.coverImage || '';
+const authorName = data.author || '';
+const initials = authorName
+  .split(/\s+/)
+  .filter(Boolean)
+  .slice(0, 2)
+  .map((part) => part[0]?.toUpperCase() || '')
+  .join('') || 'IS';
+const tags = Array.isArray(data.tags) ? data.tags : [];
 ---
 
 <BaseLayout
-  title={content.title}
-  seoTitle={content.seoTitle}
-  seoDesc={content.seoDesc}
-  canonicalUrl={content.canonicalUrl}
+  title={data.title}
+  seoTitle={data.seoTitle}
+  seoDesc={data.seoDesc}
+  canonicalUrl={data.canonicalUrl}
   ogImage={coverImage || undefined}
 >
   <header class="hero">
@@ -19,13 +43,49 @@ const coverImage = (content as { coverImage?: string }).coverImage || '';
       coverImage && (
         <img
           src={coverImage}
-          alt={content.title}
+          alt={data.title}
           style="width: 100%; max-height: 420px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;"
         />
       )
     }
-    <h1>{content.title}</h1>
-    {content.excerpt && <p>{content.excerpt}</p>}
+    {
+      (data.category || data.date || data.readTime) && (
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.85rem; color: var(--muted); margin-bottom: 10px;">
+          {data.category && (
+            <span style="background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); padding: 2px 10px; border-radius: 999px; font-weight: 600;">
+              {data.category}
+            </span>
+          )}
+          {data.date && <span>· {data.date}</span>}
+          {data.readTime && <span>· {data.readTime} min de lectura</span>}
+        </div>
+      )
+    }
+    <h1>{data.title}</h1>
+    {data.excerpt && <p>{data.excerpt}</p>}
+    {
+      (authorName || tags.length > 0) && (
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 16px;">
+          {authorName && (
+            <div style="display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 600;">
+              <span style="width: 28px; height: 28px; border-radius: 999px; background: var(--accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700;">
+                {initials}
+              </span>
+              <span>{authorName}</span>
+            </div>
+          )}
+          {tags.length > 0 && (
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              {tags.map((tag) => (
+                <span style="font-size: 0.78rem; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted);">
+                  #{tag}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      )
+    }
   </header>
   <main>
     <BlockRenderer blocks={blocks} />
