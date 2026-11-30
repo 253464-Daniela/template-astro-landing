@@ -9,44 +9,13 @@ interface LandingContent {
   seoTitle?: string;
   seoDesc?: string;
   canonicalUrl?: string;
-  author?: string;
-  category?: string;
-  date?: string;
-  readTime?: number;
-  tags?: string[];
-  showToc?: boolean;
   coverImage?: string;
   blocks?: CmsBlock[];
 }
 
-function slugifyHeading(text?: string, fallbackId?: string): string {
-  const base = (text || '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
-  return base || fallbackId || 'section';
-}
-
 const data = content as LandingContent;
 const blocks = (data.blocks || []) as CmsBlock[];
-const tocHeadings = blocks
-  .filter((b) => (b.type === 'h2' || b.type === 'h3') && (b.text || '').trim())
-  .map((b) => ({
-    id: slugifyHeading(b.text, b.id),
-    text: b.text || '',
-    level: b.type === 'h3' ? 3 : 2,
-  }));
 const coverImage = data.coverImage || '';
-const authorName = data.author || '';
-const initials = authorName
-  .split(/\s+/)
-  .filter(Boolean)
-  .slice(0, 2)
-  .map((part) => part[0]?.toUpperCase() || '')
-  .join('') || 'IS';
-const tags = Array.isArray(data.tags) ? data.tags : [];
 ---
 
 <BaseLayout
@@ -66,60 +35,10 @@ const tags = Array.isArray(data.tags) ? data.tags : [];
         />
       )
     }
-    {
-      (data.category || data.date || data.readTime) && (
-        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.85rem; color: var(--muted); margin-bottom: 10px;">
-          {data.category && (
-            <span style="background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); padding: 2px 10px; border-radius: 999px; font-weight: 600;">
-              {data.category}
-            </span>
-          )}
-          {data.date && <span>· {data.date}</span>}
-          {data.readTime && <span>· {data.readTime} min de lectura</span>}
-        </div>
-      )
-    }
     <h1>{data.title}</h1>
     {data.excerpt && <p>{data.excerpt}</p>}
-    {
-      (authorName || tags.length > 0) && (
-        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 16px;">
-          {authorName && (
-            <div style="display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 600;">
-              <span style="width: 28px; height: 28px; border-radius: 999px; background: var(--accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700;">
-                {initials}
-              </span>
-              <span>{authorName}</span>
-            </div>
-          )}
-          {tags.length > 0 && (
-            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-              {tags.map((tag) => (
-                <span style="font-size: 0.78rem; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted);">
-                  #{tag}
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-      )
-    }
   </header>
   <main>
-    {
-      data.showToc && tocHeadings.length > 0 && (
-        <nav class="toc-box" aria-label="Tabla de contenido">
-          <div class="toc-title">Contenido</div>
-          <ul class="toc-list">
-            {tocHeadings.map((h) => (
-              <li class={h.level === 3 ? 'toc-sub' : ''}>
-                <a href={`#${h.id}`}>{h.text}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )
-    }
     <BlockRenderer blocks={blocks} />
   </main>
 </BaseLayout>
