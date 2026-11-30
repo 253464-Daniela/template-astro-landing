@@ -41,6 +41,16 @@ export interface Props {
 
 const { blocks } = Astro.props;
 
+function slugifyHeading(text?: string, fallbackId?: string): string {
+  const base = (text || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+  return base || fallbackId || 'section';
+}
+
 function safeUrl(raw?: string): string {
   if (!raw) return '';
   const trimmed = raw.trim();
@@ -68,10 +78,10 @@ function parseListItems(block: CmsBlock): string[] {
         return <p>{block.text || ''}</p>;
       }
       if (block.type === 'h2') {
-        return <h2>{block.text || ''}</h2>;
+        return <h2 id={slugifyHeading(block.text, block.id)}>{block.text || ''}</h2>;
       }
       if (block.type === 'h3') {
-        return <h3>{block.text || ''}</h3>;
+        return <h3 id={slugifyHeading(block.text, block.id)}>{block.text || ''}</h3>;
       }
       if (block.type === 'code') {
         const lang = (block.language || 'plaintext').toUpperCase();

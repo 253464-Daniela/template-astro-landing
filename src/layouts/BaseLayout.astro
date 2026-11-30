@@ -70,6 +70,9 @@ const ga4Id =
       )
     }
     <style is:global>
+      html {
+        scroll-behavior: smooth;
+      }
       * {
         box-sizing: border-box;
       }
@@ -244,6 +247,41 @@ const ga4Id =
         border: 0;
         border-top: 1px solid var(--border);
         margin: 28px 0;
+      }
+      .toc-box {
+        margin: 0 0 26px;
+        padding: 16px 20px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: color-mix(in srgb, var(--bg) 60%, var(--surface));
+      }
+      .toc-title {
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+      .toc-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .toc-list li.toc-sub {
+        padding-left: 16px;
+        font-size: 0.92rem;
+      }
+      .toc-list a {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .toc-list a:hover {
+        text-decoration: underline;
       }
     </style>
   </head>
