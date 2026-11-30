@@ -8,6 +8,12 @@ export interface ImageSlot {
   anchor?: string;
 }
 
+export interface LandingBlockItem {
+  title: string;
+  description: string;
+  badge?: string;
+}
+
 export interface CmsBlock {
   id: string;
   type:
@@ -19,7 +25,12 @@ export interface CmsBlock {
     | 'list'
     | 'quote'
     | 'image'
-    | 'divider';
+    | 'divider'
+    | 'hero'
+    | 'features'
+    | 'stats'
+    | 'cta'
+    | 'faq';
   text?: string;
   ordered?: boolean;
   items?: string[];
@@ -33,6 +44,11 @@ export interface CmsBlock {
   images?: ImageSlot[];
   url?: string;
   alt?: string;
+  ctaLabel?: string;
+  ctaUrl?: string;
+  secondaryLabel?: string;
+  secondaryUrl?: string;
+  landingItems?: LandingBlockItem[];
 }
 
 export interface Props {
@@ -162,6 +178,84 @@ function parseListItems(block: CmsBlock): string[] {
       }
       if (block.type === 'divider') {
         return <hr />;
+      }
+      if (block.type === 'hero') {
+        const primaryUrl = safeUrl(block.ctaUrl) || '#';
+        const secUrl = safeUrl(block.secondaryUrl) || '#';
+        return (
+          <section class="lp-hero">
+            <h2>{block.title || ''}</h2>
+            {block.text && <p>{block.text}</p>}
+            <div class="lp-hero-actions">
+              {block.ctaLabel && (
+                <a class="lp-btn lp-btn-primary" href={primaryUrl}>{block.ctaLabel}</a>
+              )}
+              {block.secondaryLabel && (
+                <a class="lp-btn lp-btn-secondary" href={secUrl}>{block.secondaryLabel}</a>
+              )}
+            </div>
+          </section>
+        );
+      }
+      if (block.type === 'features') {
+        return (
+          <section class="lp-section">
+            {block.title && <h2>{block.title}</h2>}
+            <div class="lp-grid">
+              {(block.landingItems || []).map((item) => (
+                <div class="lp-card">
+                  {item.badge && <div class="lp-card-badge">{item.badge}</div>}
+                  <strong>{item.title}</strong>
+                  <p>{item.description}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        );
+      }
+      if (block.type === 'stats') {
+        return (
+          <section class="lp-section">
+            {block.title && <h2>{block.title}</h2>}
+            <div class="lp-grid lp-stats-grid">
+              {(block.landingItems || []).map((item) => (
+                <div class="lp-stat-card">
+                  <div class="lp-stat-val">{item.title}</div>
+                  <div class="lp-stat-label">{item.description}</div>
+                </div>
+              ))}
+            </div>
+          </section>
+        );
+      }
+      if (block.type === 'cta') {
+        const ctaUrl = safeUrl(block.ctaUrl) || '#';
+        return (
+          <section class="lp-cta">
+            <div>
+              <strong>{block.title || ''}</strong>
+              {block.text && <p>{block.text}</p>}
+            </div>
+            {block.ctaLabel && (
+              <a class="lp-cta-btn" href={ctaUrl}>{block.ctaLabel}</a>
+            )}
+          </section>
+        );
+      }
+      if (block.type === 'faq') {
+        return (
+          <section class="lp-section">
+            {block.title && <h2>{block.title}</h2>}
+            <div class="lp-faq-list">
+              {(block.landingItems || []).map((item) => (
+                <details class="lp-faq-item">
+                  <summary>{item.title}</summary>
+                  <p>{item.description}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        );
       }
       return null;
     })

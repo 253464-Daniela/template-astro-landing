@@ -288,6 +288,131 @@ const ga4Id =
       .toc-list a:hover {
         text-decoration: underline;
       }
+      .lp-hero {
+        margin: 24px 0;
+        padding: 36px 24px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: color-mix(in srgb, var(--bg) 65%, var(--surface));
+        text-align: center;
+      }
+      .lp-hero h2 {
+        margin: 0 0 10px;
+        font-size: 1.75rem;
+      }
+      .lp-hero p {
+        margin: 0 auto 20px;
+        max-width: 580px;
+        color: var(--muted);
+      }
+      .lp-hero-actions {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .lp-btn {
+        display: inline-block;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+        font-size: 0.95rem;
+      }
+      .lp-btn-primary {
+        background: var(--accent);
+        color: #ffffff !important;
+      }
+      .lp-btn-secondary {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--text) !important;
+      }
+      .lp-section {
+        margin: 28px 0;
+      }
+      .lp-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 14px;
+      }
+      .lp-card,
+      .lp-stat-card {
+        padding: 18px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: color-mix(in srgb, var(--bg) 50%, var(--surface));
+      }
+      .lp-card-badge {
+        font-size: 1.4rem;
+        margin-bottom: 8px;
+      }
+      .lp-card p {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      .lp-stat-card {
+        text-align: center;
+      }
+      .lp-stat-val {
+        font-size: 1.75rem;
+        font-weight: 800;
+        color: var(--accent);
+      }
+      .lp-stat-label {
+        font-size: 0.88rem;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .lp-cta {
+        margin: 26px 0;
+        padding: 24px 26px;
+        border-radius: 14px;
+        background: var(--accent);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .lp-cta strong {
+        font-size: 1.2rem;
+        display: block;
+      }
+      .lp-cta p {
+        margin: 4px 0 0;
+        opacity: 0.92;
+      }
+      .lp-cta-btn {
+        background: #ffffff;
+        color: var(--accent) !important;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .lp-faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .lp-faq-item {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px 16px;
+        background: color-mix(in srgb, var(--bg) 40%, var(--surface));
+      }
+      .lp-faq-item summary {
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .lp-faq-item p {
+        margin: 8px 0 0;
+        color: var(--muted);
+      }
     </style>
   </head>
   <body>
