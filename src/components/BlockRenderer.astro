@@ -30,7 +30,8 @@ export interface CmsBlock {
     | 'features'
     | 'stats'
     | 'cta'
-    | 'faq';
+    | 'faq'
+    | 'contact';
   text?: string;
   ordered?: boolean;
   items?: string[];
@@ -254,6 +255,33 @@ function parseListItems(block: CmsBlock): string[] {
                 </details>
               ))}
             </div>
+          </section>
+        );
+      }
+      if (block.type === 'contact') {
+        const actionUrl = safeUrl(block.ctaUrl);
+        const email = (block.cite || '').trim();
+        const formAction = actionUrl || (email ? `mailto:${email}` : '#contacto');
+        const formMethod = actionUrl ? 'POST' : 'GET';
+        return (
+          <section id="contacto" class="lp-contact">
+            <h2>{block.title || 'Contáctanos'}</h2>
+            {block.text && <p class="lp-contact-desc">{block.text}</p>}
+            {email && (
+              <p class="lp-contact-email">
+                Correo directo: <a href={`mailto:${email}`}>{email}</a>
+              </p>
+            )}
+            <form class="lp-contact-form" action={formAction} method={formMethod}>
+              <div class="lp-contact-row">
+                <input type="text" name="name" required placeholder="Tu nombre" />
+                <input type="email" name="email" required placeholder="Tu correo electrónico" />
+              </div>
+              <textarea name="message" rows="4" required placeholder="Escribe tu mensaje..."></textarea>
+              <button type="submit" class="lp-btn lp-btn-primary">
+                {block.ctaLabel || 'Enviar mensaje'}
+              </button>
+            </form>
           </section>
         );
       }
